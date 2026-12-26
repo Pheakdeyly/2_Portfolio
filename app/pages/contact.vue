@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import Footer from "~/components/portfolio/Footer.vue";
 import Navbar from "~/components/portfolio/Navbar.vue";
+import { contactEmail, contactMessages } from "~/data/message";
 
-const emailAddress = "lypheakdey42@gmail.com";
 const form = reactive({
   name: "",
   email: "",
@@ -10,15 +10,10 @@ const form = reactive({
 });
 
 function sendEmail() {
-  const subject = `Portfolio message from ${form.name}`;
-  const body = [
-    `Name: ${form.name}`,
-    `Email: ${form.email}`,
-    "",
-    form.message,
-  ].join("\n");
+  const subject = contactMessages.emailSubject(form.name);
+  const body = contactMessages.emailBody(form.name, form.email, form.message);
 
-  window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 </script>
 
@@ -53,10 +48,10 @@ function sendEmail() {
             >
               <p class="text-sm font-medium text-slate-400">Prefer email?</p>
               <a
-                :href="`mailto:${emailAddress}`"
+                :href="`mailto:${contactEmail}`"
                 class="mt-2 inline-flex break-all font-semibold text-white transition hover:text-blue-400"
               >
-                {{ emailAddress }}
+                {{ contactEmail }}
                 <span aria-hidden="true" class="ml-2">↗</span>
               </a>
               <p class="mt-3 text-sm text-slate-500">
